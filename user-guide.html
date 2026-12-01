@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Flume JMS User Guide :: Apache Flume JMS</title>
+    <link rel="canonical" href="https://logging.apache.org/flume/2.x/jms/user-guide.html">
+    <meta name="generator" content="Antora 3.2.1">
+    <link rel="stylesheet" href="./_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://logging.apache.org/flume/2.x/jms">Apache Flume JMS</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">Apache Flume JMS</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Home</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="user-guide.html">User Guide</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="download.html">Download</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="release-notes.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="source.html">Source Repository</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="/flume/2.x/index.html">Apache Flume</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Apache Flume JMS</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="index.html">Apache Flume JMS</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">Apache Flume JMS</a></li>
+    <li><a href="user-guide.html">User Guide</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Flume JMS User Guide</h1>
+<div class="sect1">
+<h2 id="jms-source"><a class="anchor" href="#jms-source"></a>JMS Source</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>JMS Source reads messages from a JMS destination such as a queue or topic. Being a JMS
+application it should work with any JMS provider but has only been tested with ActiveMQ.
+The JMS source provides configurable batch size, message selector, user/pass, and message
+to flume event converter. Note that the vendor provided JMS jars should be included in the
+Flume classpath using plugins.d directory (preferred), --classpath on command line, or
+via FLUME_CLASSPATH variable in flume-env.sh.</p>
+</div>
+<div class="paragraph">
+<p>Required properties are in <strong>bold</strong>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property Name</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>channels</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>type</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The component type name, needs to be <code>jms</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>initialContextFactory</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inital Context Factory, e.g: org.apache.activemq.jndi.ActiveMQInitialContextFactory</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>connectionFactory</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The JNDI name the connection factory should appear as</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>providerURL</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The JMS provider URL</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>destinationName</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Destination name</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>destinationType</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Destination type (queue or topic)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">messageSelector</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Message selector to use when creating the consumer</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">userName</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Username for the destination/provider</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">passwordFile</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File containing the password for the destination/provider</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">batchSize</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of messages to consume in one batch</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">converter.type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEFAULT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Class to use to convert messages to flume events. See below.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">converter.*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Converter properties.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">converter.charset</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UTF-8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Default converter only. Charset to use when converting JMS TextMessages to byte arrays.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">createDurableSubscription</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to create durable subscription. Durable subscription can only be used with
+destinationType topic. If true, "clientId" and "durableSubscriptionName"
+have to be specified.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">clientId</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JMS client identifier set on Connection right after it is created.
+Required for durable subscriptions.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">durableSubscriptionName</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name used to identify the durable subscription. Required for durable subscriptions.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect2">
+<h3 id="_jms_message_converter"><a class="anchor" href="#_jms_message_converter"></a>JMS message converter</h3>
+<div class="paragraph">
+<p>The JMS source allows pluggable converters, though it&#8217;s likely the default converter will work
+for most purposes. The default converter is able to convert Bytes, Text, and Object messages
+to FlumeEvents. In all cases, the properties in the message are added as headers to the
+FlumeEvent.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">BytesMessage</dt>
+<dd>
+<p>Bytes of message are copied to body of the FlumeEvent. Cannot convert more than 2GB
+of data per message.</p>
+</dd>
+<dt class="hdlist1">TextMessage</dt>
+<dd>
+<p>Text of message is converted to a byte array and copied to the body of the
+FlumeEvent. The default converter uses UTF-8 by default but this is configurable.</p>
+</dd>
+<dt class="hdlist1">ObjectMessage</dt>
+<dd>
+<p>Object is written out to a ByteArrayOutputStream wrapped in an ObjectOutputStream and
+the resulting array is copied to the body of the FlumeEvent.</p>
+</dd>
+</dl>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>The body of a JMS <code>ObjectMessage</code> is a serialized Java object. Deserializing data from
+an untrusted source is dangerous: anyone who can publish to the destination could send
+a payload that runs code in the Flume agent while it is being deserialized. The JMS Source
+therefore only deserializes the classes that are explicitly allowed.
+By default these are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the boxed primitives (<code>Boolean</code>, <code>Byte</code>, <code>Character</code>, <code>Short</code>, <code>Integer</code>, <code>Long</code>, <code>Float</code> and <code>Double</code>),</p>
+</li>
+<li>
+<p><code>String</code>, <code>BigInteger</code> and <code>BigDecimal</code>,</p>
+</li>
+<li>
+<p>arrays of primitives or of allowed classes.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A message that contains any other class is rejected: a warning naming the rejected class is
+logged and the JMS transaction is rolled back, together with the rest of the batch. The broker
+then redelivers the message, so a rejected message blocks the destination until the broker&#8217;s
+redelivery policy gives up on it, typically by moving it to a dead letter queue. Make sure
+such a policy is configured before relying on rejection.</p>
+</div>
+<h4 id="_allowing_your_own_classes" class="discrete">Allowing your own classes</h4>
+<div class="paragraph">
+<p>To receive <code>ObjectMessage`s that carry your own classes, implement
+`org.apache.flume.source.jms.JMSObjectMessageClassProvider</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">package com.example.flume;
+
+import com.example.model.Order;
+import com.example.model.OrderLine;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import org.apache.flume.source.jms.JMSObjectMessageClassProvider;
+
+public final class OrderClassProvider implements JMSObjectMessageClassProvider {
+
+    @Override
+    public Collection&lt;Class&lt;?&gt;&gt; getAllowedClasses() {
+        // `Order` has a `List&lt;OrderLine&gt;` field, holding an `ArrayList`
+        return Arrays.asList(Order.class, OrderLine.class, ArrayList.class);
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Providers are discovered with <code>java.util.ServiceLoader</code>. Register yours in a file named
+<code>META-INF/services/org.apache.flume.source.jms.JMSObjectMessageClassProvider</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">com.example.flume.OrderClassProvider</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If your code runs on the module path, declare the provider in your <code>module-info.java</code> instead:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">module com.example.flume {
+    requires org.apache.flume.flume.jms.source;
+    provides org.apache.flume.source.jms.JMSObjectMessageClassProvider with com.example.flume.OrderClassProvider;
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Put the JAR with your provider and your classes on the agent&#8217;s class path, for example in
+the agent&#8217;s <code>plugins.d</code> directory, next to the JMS Source. The classes allowed by all the
+providers that are found are combined. Providers are only loaded once, when the first
+<code>ObjectMessage</code> is received, so the agent must be restarted to pick up changes.</p>
+</div>
+<h5 id="_which_classes_must_be_registered" class="discrete">Which classes must be registered</h5>
+<div class="paragraph">
+<p>The allow-list is checked for <strong>every class in the deserialized object graph</strong>, not just the
+class of the message body:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Superclasses</strong> of a registered class are allowed automatically, since they are part of
+its serialized form.</p>
+</li>
+<li>
+<p><strong>Field types</strong> must be registered separately. A field declared as <code>List</code> that holds an
+<code>ArrayList</code> requires <code>ArrayList</code>; a <code>Map</code> field holding a <code>HashMap</code> requires <code>HashMap</code>.
+Fields of the default types (<code>String</code>, <code>Integer</code>, etc.) and primitive fields need nothing.</p>
+</li>
+<li>
+<p><strong>Arrays</strong> are allowed when their element type is primitive or allowed.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Only register classes that are safe to deserialize: never register classes whose
+<code>readObject</code>, <code>readResolve</code> or similar methods have side effects, and avoid registering
+broad, general-purpose types you do not need.</p>
+</div>
+<h5 id="_custom_message_converters" class="discrete">Custom message converters</h5>
+<div class="paragraph">
+<p>The JMS Source converts messages with a <code>JMSMessageConverter</code>. The default converter applies
+the allow-list automatically. A custom converter must call
+<code>JMSObjectMessageFilter.getObject(message)</code> instead of <code>message.getObject()</code>; calling
+<code>getObject()</code> directly bypasses the allow-list.</p>
+</div>
+<h5 id="_how_it_works_and_its_limitations" class="discrete">How it works and its limitations</h5>
+<div class="paragraph">
+<p>The JMS client library deserializes the body itself, inside <code>ObjectMessage.getObject()</code>, so
+Flume never sees the serialized stream. The only portable way to restrict it is the JVM-wide
+(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/ObjectInputFilter.Config.html#setSerialFilterFactory(java.util.function.BinaryOperator))">deserialization filter factory</a>
+introduced in Java 17. <code>JMSObjectMessageFilter</code> is that factory: it applies the allow-list
+only to the streams created by the thread that is reading an <code>ObjectMessage</code>, and only while
+it does so. All other deserialization in the agent is left to the filters it would have had
+otherwise, and a JVM-wide filter set with <code>-Djdk.serialFilter</code> still applies on top of the
+allow-list.</p>
+</div>
+<div class="paragraph">
+<p>This has the following limitations:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>The filter factory can only be installed once per JVM, and only before any object has been
+deserialized.</strong> The JMS Source installs it when it is configured, early in the agent&#8217;s startup.
+If another component deserialized something first, or another filter factory is already
+installed, the JMS Source logs a warning and <strong>rejects every <code>ObjectMessage</code></strong> rather than
+reading them unfiltered. In that case, install the factory when the JVM starts, for example in
+<code>JAVA_OPTS</code> in <code>flume-env.sh</code>:</p>
+<div class="literalblock">
+<div class="content">
+<pre>```
+-Djdk.serialFilterFactory=org.apache.flume.source.jms.JMSObjectMessageFilter
+```</pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The JMS Source JAR must then be on the JVM&#8217;s class path. This option cannot be combined with
+  another filter factory.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>The JMS client must deserialize the body on the thread that calls <code>getObject()</code>.</strong> This is the
+usual behavior and is verified with ActiveMQ. A client that deserializes messages eagerly on its
+own threads, before Flume reads them, is not protected by the allow-list. Use the JMS client&#8217;s
+own protections as well where they exist, such as <code>trustedPackages</code> in ActiveMQ or the
+<code>deserializationAllowList</code> in ActiveMQ Artemis.</p>
+</li>
+<li>
+<p><strong>The event body is the object serialized again</strong>, so whatever consumes the events must also
+deserialize it. Apply the same care there.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>`TextMessage`s and `BytesMessage`s are not affected by any of this. If you control the producers,
+prefer them to `ObjectMessage`s.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Example for agent named a1:</p>
+</div>
+<div id="_tabs_1" class="openblock tabs is-sync is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="_tabs_1_properties" class="tab">
+<p>Properties</p>
+</li>
+<li id="_tabs_1_yaml" class="tab">
+<p>YAML</p>
+</li>
+<li id="_tabs_1_json" class="tab">
+<p>JSON</p>
+</li>
+</ul>
+</div>
+<div id="_tabs_1_properties--panel" class="tabpanel" aria-labelledby="_tabs_1_properties">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">a1.sources = r1
+a1.channels = c1
+a1.sources.r1.type = jms
+a1.sources.r1.channels = c1
+a1.sources.r1.initialContextFactory = org.apache.activemq.jndi.ActiveMQInitialContextFactory
+a1.sources.r1.connectionFactory = GenericConnectionFactory
+a1.sources.r1.providerURL = tcp://mqserver:61616
+a1.sources.r1.destinationName = BUSINESS_DATA
+a1.sources.r1.destinationType = QUEUE</code></pre>
+</div>
+</div>
+</div>
+<div id="_tabs_1_yaml--panel" class="tabpanel" aria-labelledby="_tabs_1_yaml">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">a1:
+  sources:
+    r1:
+      type: jms
+      channels: c1
+      initialContextFactory: org.apache.activemq.jndi.ActiveMQInitialContextFactory
+      connectionFactory: GenericConnectionFactory
+      providerURL: tcp://mqserver:61616
+      destinationName: BUSINESS_DATA
+      destinationType: QUEUE
+  channels: c1</code></pre>
+</div>
+</div>
+</div>
+<div id="_tabs_1_json--panel" class="tabpanel" aria-labelledby="_tabs_1_json">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">"a1": {
+  "sources": {
+    "r1": {
+      "type": "jms",
+      "channels": "c1",
+      "initialContextFactory": "org.apache.activemq.jndi.ActiveMQInitialContextFactory",
+      "connectionFactory": "GenericConnectionFactory",
+      "providerURL": "tcp://mqserver:61616",
+      "destinationName": "BUSINESS_DATA",
+      "destinationType": "QUEUE"
+    }
+  },
+  "channels": "c1"
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ssl_and_jms_source"><a class="anchor" href="#_ssl_and_jms_source"></a>SSL and JMS Source</h3>
+<div class="paragraph">
+<p>JMS client implementations typically support to configure SSL/TLS via some Java system properties defined by JSSE
+(Java Secure Socket Extension). Specifying these system properties for Flume&#8217;s JVM, JMS Source (or more precisely the
+JMS client implementation used by the JMS Source) can connect to the JMS server through SSL (of course only when the JMS
+server has also been set up to use SSL).
+It should work with any JMS provider and has been tested with ActiveMQ, IBM MQ and Oracle WebLogic.</p>
+</div>
+<div class="paragraph">
+<p>The following sections describe the SSL configuration steps needed on the Flume side only. You can find more detailed
+descriptions about the server side setup of the different JMS providers and also full working configuration examples on
+Flume Wiki.</p>
+</div>
+<div class="paragraph">
+<p><strong>SSL transport / server authentication:</strong></p>
+</div>
+<div class="paragraph">
+<p>If the JMS server uses self-signed certificate or its certificate is signed by a non-trusted CA (eg. the company&#8217;s own
+CA), then a truststore (containing the right certificate) needs to be set up and passed to Flume. It can be done via
+the global SSL parameters. For more details about the global SSL setup, see the <a href="/flume/2.x/FlumeUserGuide.html#ssltls-support">SSL/TLS support</a> section.</p>
+</div>
+<div class="paragraph">
+<p>Some JMS providers require SSL specific JNDI Initial Context Factory and/or Provider URL settings when using SSL (eg.
+ActiveMQ uses ssl:// URL prefix instead of tcp://).
+In this case the source properties (<code>initialContextFactory</code> and/or <code>providerURL</code>) have to be adjusted in the agent
+config file.</p>
+</div>
+<div class="paragraph">
+<p><strong>Client certificate authentication (two-way SSL):</strong></p>
+</div>
+<div class="paragraph">
+<p>JMS Source can authenticate to the JMS server through client certificate authentication instead of the usual
+user/password login (when SSL is used and the JMS server is configured to accept this kind of authentication).</p>
+</div>
+<div class="paragraph">
+<p>The keystore containing Flume&#8217;s key used for the authentication needs to be configured via the global SSL parameters
+again. For more details about the global SSL setup, see the <a href="/flume/2.x/FlumeUserGuide.html#ssltls-support">SSL/TLS support</a> section.</p>
+</div>
+<div class="paragraph">
+<p>The keystore should contain only one key (if multiple keys are present, then the first one will be used).
+The key password must be the same as the keystore password.</p>
+</div>
+<div class="paragraph">
+<p>In case of client certificate authentication, it is not needed to specify the <code>userName</code> / <code>passwordFile</code> properties
+for the JMS Source in the Flume agent config file.</p>
+</div>
+<div class="paragraph">
+<p><strong>Please note:</strong></p>
+</div>
+<div class="paragraph">
+<p>There are no component level configuration parameters for JMS Source unlike in case of other components.
+No enable SSL flag either.
+SSL setup is controlled by JNDI/Provider URL settings (ultimately the JMS server settings) and by the presence / absence
+of the truststore / keystore.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="./_/js/site.js" data-ui-root-path="./_"></script>
+<script async src="./_/js/vendor/highlight.js"></script>
+  </body>
+</html>
