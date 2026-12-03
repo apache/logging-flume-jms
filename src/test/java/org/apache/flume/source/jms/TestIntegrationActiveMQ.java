@@ -167,6 +167,23 @@ public class TestIntegrationActiveMQ {
         FileUtils.deleteDirectory(baseDir);
     }
 
+    /**
+     * Calls {@link JMSSource#process()} until no message is left.
+     * <p>
+     *     The size of each batch depends on how many messages the broker has already dispatched to the consumer,
+     *     so the number of {@link Status#READY} results is not deterministic.
+     * </p>
+     */
+    private void processAvailableEvents() throws Exception {
+        Assert.assertEquals(Status.READY, source.process());
+        for (int i = 0; i < 100; i++) {
+            if (source.process() == Status.BACKOFF) {
+                return;
+            }
+        }
+        Assert.fail("The source did not run out of messages");
+    }
+
     private void putQueue(List<String> events) throws Exception {
         ConnectionFactory factory = new ActiveMQConnectionFactory(jmsUserName, jmsPassword, BROKER_BIND_URL);
         Connection connection = factory.createConnection();
@@ -227,8 +244,7 @@ public class TestIntegrationActiveMQ {
 
         Thread.sleep(500L);
 
-        Assert.assertEquals(Status.READY, source.process());
-        Assert.assertEquals(Status.BACKOFF, source.process());
+        processAvailableEvents();
         Assert.assertEquals(expected.size(), events.size());
         List<String> actual = Lists.newArrayList();
         for (Event event : events) {
@@ -254,8 +270,7 @@ public class TestIntegrationActiveMQ {
 
         Thread.sleep(500L);
 
-        Assert.assertEquals(Status.READY, source.process());
-        Assert.assertEquals(Status.BACKOFF, source.process());
+        processAvailableEvents();
         Assert.assertEquals(expected.size(), events.size());
         List<String> actual = Lists.newArrayList();
         for (Event event : events) {
@@ -285,8 +300,7 @@ public class TestIntegrationActiveMQ {
         putTopic(input);
 
         Thread.sleep(500L);
-        Assert.assertEquals(Status.READY, source.process());
-        Assert.assertEquals(Status.BACKOFF, source.process());
+        processAvailableEvents();
         source.stop();
         Thread.sleep(500L);
         input = Lists.newArrayList();
@@ -304,9 +318,7 @@ public class TestIntegrationActiveMQ {
         expected.addAll(input);
         putTopic(input);
 
-        Assert.assertEquals(Status.READY, source.process());
-        Assert.assertEquals(Status.READY, source.process());
-        Assert.assertEquals(Status.BACKOFF, source.process());
+        processAvailableEvents();
         Assert.assertEquals(expected.size(), events.size());
         List<String> actual = Lists.newArrayList();
         for (Event event : events) {
