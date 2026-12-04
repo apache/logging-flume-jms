@@ -424,7 +424,7 @@ public class JMSSource extends AbstractPollableSource implements BatchSizeSuppor
     public static final class Provider extends AbstractComponentProvider<Source> implements SourceProvider {
 
         public Provider() {
-            super("jms", JMSSource.class);
+            super("jms", JMSSource::new);
         }
     }
 }
