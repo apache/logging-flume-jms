@@ -105,7 +105,8 @@ project:
     name: Apache Flume JMS
     description: |
       Apache Flume JMS provides a source that consumes messages from the queues and topics of a JMS provider,
-      including durable topic subscriptions, and converts them into Flume events through a pluggable converter.
+      including durable topic subscriptions,
+      and converts them into Flume events through a pluggable converter.
 
       Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and
       moving large amounts of log data from many different sources to a centralized data store.
