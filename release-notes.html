@@ -116,17 +116,33 @@
 <h2 id="release-notes-2-x-x"><a class="anchor" href="#release-notes-2-x-x"></a>2.x.x</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the first release of Apache Flume JMS as a standalone project, which provides the JMS source for Apache Flume.</p>
+<p>This is the first release of Apache Flume JMS, which contains the JMS source (<code>flume-jms-source</code>), moved out of the main Flume repository in Flume 2.0.0.</p>
+</div>
+<div class="paragraph">
+<p>It requires Flume 2.0.0 or later.</p>
+</div>
+<div class="sect2">
+<h3 id="release-notes-2-x-x-added"><a class="anchor" href="#release-notes-2-x-x-added"></a>Added</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Add the JMS source, moved out of the main Flume repository and published as <code>org.apache.flume:flume-jms-source</code>, which depends on <code>flume-sdk</code> and <code>flume-core</code> (<a href="https://github.com/apache/logging-flume/pull/432">432</a>, <a href="https://github.com/apache/logging-flume-jms/pull/2">2</a>)</p>
+</li>
+</ul>
+</div>
 </div>
 <div class="sect2">
 <h3 id="release-notes-2-x-x-changed"><a class="anchor" href="#release-notes-2-x-x-changed"></a>Changed</h3>
 <div class="ulist">
 <ul>
 <li>
-<p>Only deserialize the <code>ObjectMessage</code> classes registered through the <code>org.apache.flume.source.jms.JMSObjectMessageClassProvider</code> service provider interface. Boxed primitives, <code>String</code>, <code>BigInteger</code> and <code>BigDecimal</code> are allowed by default; all other classes must be registered. If the deserialization filter factory cannot be installed, start the JVM with <code>-Djdk.serialFilterFactory=org.apache.flume.source.jms.JMSObjectMessageFilter</code>. (<a href="https://github.com/apache/logging-flume-jms/pull/2">2</a>)</p>
+<p>Register the <code>jms</code> type alias with <code>ServiceLoader</code> (<a href="https://github.com/apache/logging-flume-jms/pull/2">2</a>, <a href="https://github.com/apache/logging-flume-jms/pull/9">9</a>)</p>
 </li>
 <li>
-<p>Publish the JMS source as <code>org.apache.flume:flume-jms-source</code>, depending on the <code>flume-sdk</code> and <code>flume-core</code> artifacts, and register the <code>jms</code> source type through the <code>org.apache.flume.spi.SourceProvider</code> service provider interface. (<a href="https://github.com/apache/logging-flume-jms/pull/2">2</a>)</p>
+<p>Only deserialize the classes of <code>ObjectMessage</code> bodies that a <code>JMSObjectMessageClassProvider</code> allows: by default, the boxed primitives, <code>String</code>, <code>BigInteger</code> and <code>BigDecimal</code> (<a href="https://github.com/apache/logging-flume-jms/pull/2">2</a>)</p>
+</li>
+<li>
+<p>Log through the Log4j API instead of SLF4J (<a href="https://github.com/apache/logging-flume-jms/pull/2">2</a>)</p>
 </li>
 </ul>
 </div>
