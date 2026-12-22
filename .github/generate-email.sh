@@ -120,7 +120,7 @@ announce)
 To: flume-users@logging.apache.org, dev@logging.apache.org
 Title: [ANNOUNCE] $PROJECT_NAME \`$PROJECT_VERSION\` released
 
-The Apache Flume team is pleased to announce the \`$PROJECT_VERSION\` release of ${PROJECT_NAME}. Apache Flume is a distributed, reliable, and available service for efficiently collecting, aggregating, and moving large amounts of log data. Apache Flume JMS provides the JMS source, which consumes messages from the queues and topics of a JMS provider. For further information (support, download, etc.) see the project website[1].
+The Apache Logging Services team is pleased to announce the \`$PROJECT_VERSION\` release of ${PROJECT_NAME}. Apache Flume is a distributed, reliable, and available service for efficiently collecting, aggregating, and moving large amounts of log data. Apache Flume JMS provides the JMS source, which consumes messages from the queues and topics of a JMS provider. For further information (support, download, etc.) see the project website[1].
 
 [1] $PROJECT_SITE
 
