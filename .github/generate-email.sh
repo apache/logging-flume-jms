@@ -104,7 +104,7 @@ Please download, test, and cast your votes.
 [ ] +0, abstain
 [ ] -1, don't release, because...
 
-You can vote by replying to this email, or through the Apache Trusted Releases (ATR) platform at the ATR link above. The ATR page also lets you download the artifacts, and the ATR manifest lists them with their digests (ATR revision $ATR_REVISION). ATR is still in Beta, so please report any problems with it to the ASF Tooling team.
+You can vote by replying to this email, or through the Apache Trusted Releases (ATR) platform at the ATR link above. The ATR page also lets you download the artifacts, and the ATR manifest lists them with their digests (ATR revision $ATR_REVISION).
 
 This vote is open for 72 hours and will pass unless getting a net negative vote count. All votes are welcome and we encourage everyone to test the release, but only the Logging Services PMC votes are officially counted. At least 3 +1 votes and more positive than negative votes are required.
 
