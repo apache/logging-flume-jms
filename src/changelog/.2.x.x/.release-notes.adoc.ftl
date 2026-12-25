@@ -20,8 +20,6 @@ ${"[#release-notes-" + release.version?replace("[^a-zA-Z0-9]", "-", "r") + "]"}
 
 <#if release.date?has_content>Release date:: ${release.date}</#if>
 
-This is the first release of Apache Flume JMS, which contains the JMS source (`flume-jms-source`), moved out of the main Flume repository in Flume 2.0.0.
-
-It requires Flume 2.0.0 or later.
+This release...
 
 <#include "../.changelog.adoc.ftl">
