@@ -40,7 +40,7 @@
 
   <properties>
 
-    <revision>2.0.0</revision>
+    <revision>2.1.0-SNAPSHOT</revision>
 
     <!-- This artifact was never released under these coordinates -->
     <bnd.baseline.fail.on.missing>false</bnd.baseline.fail.on.missing>
